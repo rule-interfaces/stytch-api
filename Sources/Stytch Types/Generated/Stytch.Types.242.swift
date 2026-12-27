@@ -1,0 +1,69 @@
+public import JSON
+public import JSON_Macros
+
+extension Stytch {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct User: Hashable, Sendable, JSON.Coded {
+        public var userId: String
+        public var emails: [Stytch.Email]
+        public var status: String
+        public var phoneNumbers: [Stytch.PhoneNumber]
+        public var webauthnRegistrations: [Stytch.WebAuthnRegistration]
+        public var providers: [Stytch.OAuthProvider]
+        public var totps: [Stytch.UserTOTP]
+        public var cryptoWallets: [Stytch.CryptoWallet]
+        public var biometricRegistrations: [Stytch.BiometricRegistration]
+        public var isLocked: Bool
+        public var roles: [String]
+        public var name: Stytch.Name?
+        public var createdAt: String?
+        public var password: Stytch.Password?
+        public var trustedMetadata: JSON?
+        public var untrustedMetadata: JSON?
+        public var externalId: String?
+        public var lockCreatedAt: String?
+        public var lockExpiresAt: String?
+
+        public init(
+            userId: String,
+            emails: [Stytch.Email],
+            status: String,
+            phoneNumbers: [Stytch.PhoneNumber],
+            webauthnRegistrations: [Stytch.WebAuthnRegistration],
+            providers: [Stytch.OAuthProvider],
+            totps: [Stytch.UserTOTP],
+            cryptoWallets: [Stytch.CryptoWallet],
+            biometricRegistrations: [Stytch.BiometricRegistration],
+            isLocked: Bool,
+            roles: [String],
+            name: Stytch.Name? = nil,
+            createdAt: String? = nil,
+            password: Stytch.Password? = nil,
+            trustedMetadata: JSON? = nil,
+            untrustedMetadata: JSON? = nil,
+            externalId: String? = nil,
+            lockCreatedAt: String? = nil,
+            lockExpiresAt: String? = nil
+        ) {
+            self.userId = userId
+            self.emails = emails
+            self.status = status
+            self.phoneNumbers = phoneNumbers
+            self.webauthnRegistrations = webauthnRegistrations
+            self.providers = providers
+            self.totps = totps
+            self.cryptoWallets = cryptoWallets
+            self.biometricRegistrations = biometricRegistrations
+            self.isLocked = isLocked
+            self.roles = roles
+            self.name = name
+            self.createdAt = createdAt
+            self.password = password
+            self.trustedMetadata = trustedMetadata
+            self.untrustedMetadata = untrustedMetadata
+            self.externalId = externalId
+            self.lockCreatedAt = lockCreatedAt
+            self.lockExpiresAt = lockExpiresAt
+        }
+    }
+}

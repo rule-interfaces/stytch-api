@@ -1,0 +1,23 @@
+public import JSON
+public import JSON_Macros
+
+extension Stytch {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct B2BRecoveryCodesRotateResponse: Hashable, Sendable, JSON.Coded {
+        public var requestId: String
+        public var memberId: String
+        public var member: Stytch.Member
+        public var organization: Stytch.Organization
+        public var recoveryCodes: [String]
+        public var statusCode: Int32
+
+        public init(requestId: String, memberId: String, member: Stytch.Member, organization: Stytch.Organization, recoveryCodes: [String], statusCode: Int32) {
+            self.requestId = requestId
+            self.memberId = memberId
+            self.member = member
+            self.organization = organization
+            self.recoveryCodes = recoveryCodes
+            self.statusCode = statusCode
+        }
+    }
+}

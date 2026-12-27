@@ -1,0 +1,25 @@
+public import JSON
+public import JSON_Macros
+
+extension Stytch {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ImpersonationAuthenticateResponse: Hashable, Sendable, JSON.Coded {
+        public var requestId: String
+        public var userId: String
+        public var user: Stytch.User
+        public var sessionToken: String
+        public var sessionJwt: String
+        public var statusCode: Int32
+        public var session: Stytch.Session?
+
+        public init(requestId: String, userId: String, user: Stytch.User, sessionToken: String, sessionJwt: String, statusCode: Int32, session: Stytch.Session? = nil) {
+            self.requestId = requestId
+            self.userId = userId
+            self.user = user
+            self.sessionToken = sessionToken
+            self.sessionJwt = sessionJwt
+            self.statusCode = statusCode
+            self.session = session
+        }
+    }
+}
