@@ -5,12 +5,12 @@ public import JSON_Macros
 extension Stytch.Failure {
     @Coded(keys: .snake, nulls: .omitted)
     @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
-        public var errorType: String?
-        public var errorMessage: String?
+        @Named("error_type") public var type: String?
+        @Named("error_message") public var message: String?
 
-        public init(errorType: String? = nil, errorMessage: String? = nil) {
-            self.errorType = errorType
-            self.errorMessage = errorMessage
+        public init(type: String? = nil, message: String? = nil) {
+            self.type = type
+            self.message = message
         }
     }
 }

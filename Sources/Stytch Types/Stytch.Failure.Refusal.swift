@@ -29,7 +29,7 @@ extension Stytch.Failure.Refusal: Coding {
             }
         }
         input.content = nil
-        return .refused(input.status, code: explanation?.errorType, reason: explanation?.errorMessage)
+        return .refused(input.status, code: explanation?.type, reason: explanation?.message)
     }
 
     public func serialize(_ output: Stytch.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
@@ -41,7 +41,7 @@ extension Stytch.Failure.Refusal: Coding {
         }
         var text: [UInt8] = []
         do throws(JSON.Error) {
-            try Stytch.Failure.Explanation.coder.serialize(Stytch.Failure.Explanation(errorType: code, errorMessage: reason), into: &text)
+            try Stytch.Failure.Explanation.coder.serialize(Stytch.Failure.Explanation(type: code, message: reason), into: &text)
         } catch {
             throw .unprintable
         }
