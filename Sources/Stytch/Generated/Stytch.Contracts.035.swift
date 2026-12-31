@@ -2,21 +2,26 @@ import Stytch_Contracts_1
 public import Stytch_Types
 
 extension Stytch.Path.B2b.Organizations.Item {
-    public struct Member: Sendable {
+    public struct ConnectedApp: Sendable {
         package let contract: StytchContracts.API
         package let organizationId: String
+        package let connectedAppId: String
     }
 }
 
 extension Stytch.Path.B2b.Organizations.Item {
-    public var member: Stytch.Path.B2b.Organizations.Item.Member { .init(contract: contract, organizationId: organizationId) }
+    public func connectedApp(_ connectedAppId: String) -> Stytch.Path.B2b.Organizations.Item.ConnectedApp { .init(contract: contract, organizationId: organizationId, connectedAppId: connectedAppId) }
 }
 
-extension Stytch.Path.B2b.Organizations.Item.Member {
-    public func get(memberId: String? = nil, emailAddress: String? = nil) async throws(Stytch.Failure) -> Stytch.OrganizationsMembersGetResponse {
-        try await self.contract.b2b.organizations.member.get(
+extension Stytch.Path.B2b.Organizations.Item.ConnectedApp {
+    public func get(xStytchMemberSession: String? = nil, xStytchMemberSessionJwt: String? = nil) async throws(Stytch.Failure) -> Stytch.OrganizationGetConnectedAppResponse {
+        try await self.contract.b2b.organizations.connectedApps.get(
             organizationId: self.organizationId,
-            StytchContracts1.B2b.Organizations.Member.Request.GetQuery(memberId: memberId, emailAddress: emailAddress)
+            connectedAppId: self.connectedAppId,
+            StytchContracts1.B2b.Organizations.ConnectedApps.Request.GetOrganizationIdConnectedAppIdHeaders(
+                xStytchMemberSession: xStytchMemberSession,
+                xStytchMemberSessionJwt: xStytchMemberSessionJwt
+            )
         )
     }
 }

@@ -1,12 +1,20 @@
+public import JSON
+import Stytch_Contracts_2
 public import Stytch_Types
 
-extension Stytch.Path.M2m.Client {
-    public struct Secrets: Sendable {
+extension Stytch.Path.M2m.Client.Secrets {
+    public struct Rotate: Sendable {
         package let contract: StytchContracts.API
         package let clientId: String
     }
 }
 
-extension Stytch.Path.M2m.Client {
-    public var secrets: Stytch.Path.M2m.Client.Secrets { .init(contract: contract, clientId: clientId) }
+extension Stytch.Path.M2m.Client.Secrets {
+    public var rotate: Stytch.Path.M2m.Client.Secrets.Rotate { .init(contract: contract, clientId: clientId) }
+}
+
+extension Stytch.Path.M2m.Client.Secrets.Rotate {
+    public func create(_ request: JSON) async throws(Stytch.Failure) -> Stytch.M2MClientsSecretsRotateResponse {
+        try await self.contract.m2m.clients.secrets.rotate.create(clientId: self.clientId, request)
+    }
 }

@@ -2,18 +2,16 @@ import Stytch_Contracts_2
 public import Stytch_Types
 
 extension Stytch.Path.Users {
-    public struct BiometricRegistration: Sendable {
+    public struct Totp: Sendable {
         package let contract: StytchContracts.API
-        package let biometricRegistrationId: String
+        package let totpId: String
     }
 }
 
 extension Stytch.Path.Users {
-    public func biometricRegistration(_ biometricRegistrationId: String) -> Stytch.Path.Users.BiometricRegistration { .init(contract: contract, biometricRegistrationId: biometricRegistrationId) }
+    public func totp(_ totpId: String) -> Stytch.Path.Users.Totp { .init(contract: contract, totpId: totpId) }
 }
 
-extension Stytch.Path.Users.BiometricRegistration {
-    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeleteBiometricRegistrationResponse {
-        try await self.contract.users.biometricRegistrations.delete(biometricRegistrationId: self.biometricRegistrationId)
-    }
+extension Stytch.Path.Users.Totp {
+    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeleteTOTPResponse { try await self.contract.users.totps.delete(totpId: self.totpId) }
 }

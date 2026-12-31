@@ -14,6 +14,7 @@ extension Stytch {
         public var siweParams: Stytch.CryptoWalletSIWEParamsResponse?
         public var userDevice: Stytch.DeviceInfo?
 
+        @inline(never)
         public init(
             requestId: String,
             userId: String,

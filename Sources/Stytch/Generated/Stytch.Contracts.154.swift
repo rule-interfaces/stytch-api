@@ -2,16 +2,18 @@ import Stytch_Contracts_2
 public import Stytch_Types
 
 extension Stytch.Path.Users {
-    public struct Phone: Sendable {
+    public struct WebauthnRegistration: Sendable {
         package let contract: StytchContracts.API
-        package let phoneId: String
+        package let webauthnRegistrationId: String
     }
 }
 
 extension Stytch.Path.Users {
-    public func phone(_ phoneId: String) -> Stytch.Path.Users.Phone { .init(contract: contract, phoneId: phoneId) }
+    public func webauthnRegistration(_ webauthnRegistrationId: String) -> Stytch.Path.Users.WebauthnRegistration { .init(contract: contract, webauthnRegistrationId: webauthnRegistrationId) }
 }
 
-extension Stytch.Path.Users.Phone {
-    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeletePhoneNumberResponse { try await self.contract.users.phoneNumbers.delete(phoneId: self.phoneId) }
+extension Stytch.Path.Users.WebauthnRegistration {
+    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeleteWebAuthnRegistrationResponse {
+        try await self.contract.users.webauthnRegistrations.delete(webauthnRegistrationId: self.webauthnRegistrationId)
+    }
 }

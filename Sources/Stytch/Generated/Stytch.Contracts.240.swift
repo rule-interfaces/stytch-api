@@ -1,39 +1,34 @@
+public import JSON
 import Stytch_Contracts_2
 public import Stytch_Types
 
-extension Stytch.Path.Webauthn.Register {
-    public struct Start: Sendable {
+extension Stytch.Path.Webauthn {
+    public struct Authenticate: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
-extension Stytch.Path.Webauthn.Register {
-    public var start: Stytch.Path.Webauthn.Register.Start { .init(contract: contract) }
+extension Stytch.Path.Webauthn {
+    public var authenticate: Stytch.Path.Webauthn.Authenticate { .init(contract: contract) }
 }
 
-extension Stytch.Path.Webauthn.Register.Start {
+extension Stytch.Path.Webauthn.Authenticate {
     public func create(
-        userId: String,
-        domain: String,
-        userAgent: String? = nil,
-        authenticatorType: String? = nil,
-        returnPasskeyCredentialOptions: Bool? = nil,
-        overrideId: String? = nil,
-        overrideName: String? = nil,
-        overrideDisplayName: String? = nil,
-        useBase64UrlEncoding: Bool? = nil
-    ) async throws(Stytch.Failure) -> Stytch.WebAuthnRegisterStartResponse {
-        try await self.contract.webauthn.register.start.create(
-            StytchContracts2.Webauthn.Register.Start.Request.Create(
-                userId: userId,
-                domain: domain,
-                userAgent: userAgent,
-                authenticatorType: authenticatorType,
-                returnPasskeyCredentialOptions: returnPasskeyCredentialOptions,
-                overrideId: overrideId,
-                overrideName: overrideName,
-                overrideDisplayName: overrideDisplayName,
-                useBase64UrlEncoding: useBase64UrlEncoding
+        publicKeyCredential: String,
+        sessionToken: String? = nil,
+        sessionDurationMinutes: Int32? = nil,
+        sessionJwt: String? = nil,
+        sessionCustomClaims: JSON? = nil,
+        telemetryId: String? = nil
+    ) async throws(Stytch.Failure) -> Stytch.WebAuthnAuthenticateResponse {
+        try await self.contract.webauthn.authenticate.create(
+            StytchContracts2.Webauthn.Authenticate.Request.Create(
+                publicKeyCredential: publicKeyCredential,
+                sessionToken: sessionToken,
+                sessionDurationMinutes: sessionDurationMinutes,
+                sessionJwt: sessionJwt,
+                sessionCustomClaims: sessionCustomClaims,
+                telemetryId: telemetryId
             )
         )
     }

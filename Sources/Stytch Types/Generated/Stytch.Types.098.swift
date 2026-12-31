@@ -10,6 +10,7 @@ extension Stytch {
         public var member: Stytch.Member?
         public var organization: Stytch.Organization?
 
+        @inline(never)
         public init(requestId: String, statusCode: Int32, memberId: String? = nil, member: Stytch.Member? = nil, organization: Stytch.Organization? = nil) {
             self.requestId = requestId
             self.statusCode = statusCode

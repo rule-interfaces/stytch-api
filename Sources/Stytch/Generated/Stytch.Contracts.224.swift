@@ -1,35 +1,30 @@
 public import Stytch_Contracts_2
-public import Stytch_Types
 
 extension Stytch.Path.Otps.Sms {
-    public struct Send: Sendable {
+    public struct LoginOrCreate: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.Otps.Sms {
-    public var send: Stytch.Path.Otps.Sms.Send { .init(contract: contract) }
+    public var loginOrCreate: Stytch.Path.Otps.Sms.LoginOrCreate { .init(contract: contract) }
 }
 
-extension Stytch.Path.Otps.Sms.Send {
+extension Stytch.Path.Otps.Sms.LoginOrCreate {
     public func create(
         phoneNumber: String,
         expirationMinutes: Int32? = nil,
         attributes: Stytch.Attributes? = nil,
-        locale: StytchContracts2.Otps.Sms.Send.Request.Create.Locale? = nil,
-        userId: String? = nil,
-        sessionToken: String? = nil,
-        sessionJwt: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.OTPSMSSendResponse {
-        try await self.contract.otps.sms.send.create(
-            StytchContracts2.Otps.Sms.Send.Request.Create(
+        createUserAsPending: Bool? = nil,
+        locale: StytchContracts2.Otps.Sms.LoginOrCreate.Request.Create.Locale? = nil
+    ) async throws(Stytch.Failure) -> Stytch.OTPSMSLoginOrCreateResponse {
+        try await self.contract.otps.sms.loginOrCreate.create(
+            StytchContracts2.Otps.Sms.LoginOrCreate.Request.Create(
                 phoneNumber: phoneNumber,
                 expirationMinutes: expirationMinutes,
                 attributes: attributes,
-                locale: locale,
-                userId: userId,
-                sessionToken: sessionToken,
-                sessionJwt: sessionJwt
+                createUserAsPending: createUserAsPending,
+                locale: locale
             )
         )
     }

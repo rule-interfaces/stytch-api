@@ -1,33 +1,28 @@
-public import JSON
 import Stytch_Contracts_1
 public import Stytch_Types
 
 extension Stytch.Path.B2b.Sessions {
-    public struct Authenticate: Sendable {
+    public struct Revoke: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.B2b.Sessions {
-    public var authenticate: Stytch.Path.B2b.Sessions.Authenticate { .init(contract: contract) }
+    public var revoke: Stytch.Path.B2b.Sessions.Revoke { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.Sessions.Authenticate {
+extension Stytch.Path.B2b.Sessions.Revoke {
     public func create(
+        memberSessionId: String? = nil,
         sessionToken: String? = nil,
-        sessionDurationMinutes: Int32? = nil,
         sessionJwt: String? = nil,
-        sessionCustomClaims: JSON? = nil,
-        authorizationCheck: Stytch.B2BSessionAuthorizationCheck? = nil
-    ) async throws(Stytch.Failure) -> Stytch.B2BSessionAuthenticateResponse {
-        try await self.contract.b2b.sessions.authenticate.create(
-            StytchContracts1.B2b.Sessions.Authenticate.Request.Create(
-                sessionToken: sessionToken,
-                sessionDurationMinutes: sessionDurationMinutes,
-                sessionJwt: sessionJwt,
-                sessionCustomClaims: sessionCustomClaims,
-                authorizationCheck: authorizationCheck
-            )
+        memberId: String? = nil,
+        xStytchMemberSession: String? = nil,
+        xStytchMemberSessionJwt: String? = nil
+    ) async throws(Stytch.Failure) -> Stytch.B2BSessionRevokeResponse {
+        try await self.contract.b2b.sessions.revoke.create(
+            StytchContracts1.B2b.Sessions.Revoke.Request.CreateHeaders(xStytchMemberSession: xStytchMemberSession, xStytchMemberSessionJwt: xStytchMemberSessionJwt),
+            StytchContracts1.B2b.Sessions.Revoke.Request.Create(memberSessionId: memberSessionId, sessionToken: sessionToken, sessionJwt: sessionJwt, memberId: memberId)
         )
     }
 }

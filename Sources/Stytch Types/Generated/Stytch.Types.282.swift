@@ -51,6 +51,7 @@ extension Stytch {
         public var oauthAccessTokenExchangeFactor: Stytch.OAuthAccessTokenExchangeFactor?
         public var trustedAuthTokenFactor: Stytch.TrustedAuthTokenFactor?
 
+        @inline(never)
         public init(
             type: Stytch.AuthenticationFactor.TypeValue,
             deliveryMethod: Stytch.AuthenticationFactor.DeliveryMethod,

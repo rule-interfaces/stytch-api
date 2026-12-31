@@ -32,6 +32,7 @@ extension Stytch {
         public var lockCreatedAt: String?
         public var lockExpiresAt: String?
 
+        @inline(never)
         public init(
             organizationId: String,
             memberId: String,

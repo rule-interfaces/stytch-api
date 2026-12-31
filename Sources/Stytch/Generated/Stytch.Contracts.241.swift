@@ -1,34 +1,29 @@
-public import JSON
 import Stytch_Contracts_2
 public import Stytch_Types
 
-extension Stytch.Path.Webauthn {
-    public struct Authenticate: Sendable {
+extension Stytch.Path.Webauthn.Authenticate {
+    public struct Start: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
-extension Stytch.Path.Webauthn {
-    public var authenticate: Stytch.Path.Webauthn.Authenticate { .init(contract: contract) }
+extension Stytch.Path.Webauthn.Authenticate {
+    public var start: Stytch.Path.Webauthn.Authenticate.Start { .init(contract: contract) }
 }
 
-extension Stytch.Path.Webauthn.Authenticate {
+extension Stytch.Path.Webauthn.Authenticate.Start {
     public func create(
-        publicKeyCredential: String,
-        sessionToken: String? = nil,
-        sessionDurationMinutes: Int32? = nil,
-        sessionJwt: String? = nil,
-        sessionCustomClaims: JSON? = nil,
-        telemetryId: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.WebAuthnAuthenticateResponse {
-        try await self.contract.webauthn.authenticate.create(
-            StytchContracts2.Webauthn.Authenticate.Request.Create(
-                publicKeyCredential: publicKeyCredential,
-                sessionToken: sessionToken,
-                sessionDurationMinutes: sessionDurationMinutes,
-                sessionJwt: sessionJwt,
-                sessionCustomClaims: sessionCustomClaims,
-                telemetryId: telemetryId
+        domain: String,
+        userId: String? = nil,
+        returnPasskeyCredentialOptions: Bool? = nil,
+        useBase64UrlEncoding: Bool? = nil
+    ) async throws(Stytch.Failure) -> Stytch.WebAuthnAuthenticateStartResponse {
+        try await self.contract.webauthn.authenticate.start.create(
+            StytchContracts2.Webauthn.Authenticate.Start.Request.Create(
+                domain: domain,
+                userId: userId,
+                returnPasskeyCredentialOptions: returnPasskeyCredentialOptions,
+                useBase64UrlEncoding: useBase64UrlEncoding
             )
         )
     }

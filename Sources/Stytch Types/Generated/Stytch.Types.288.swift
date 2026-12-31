@@ -8,6 +8,7 @@ extension Stytch {
         public var details: JSON?
         public var member: Stytch.Member?
 
+        @inline(never)
         public init(type: String, details: JSON? = nil, member: Stytch.Member? = nil) {
             self.type = type
             self.details = details

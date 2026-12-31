@@ -2,7 +2,7 @@ import Stytch_Contracts_1
 public import Stytch_Types
 
 extension Stytch.Path.B2b.Organizations.Item.MemberStep {
-    public struct OidcProviders: Sendable {
+    public struct ConnectedApps: Sendable {
         package let contract: StytchContracts.API
         package let organizationId: String
         package let memberId: String
@@ -10,15 +10,15 @@ extension Stytch.Path.B2b.Organizations.Item.MemberStep {
 }
 
 extension Stytch.Path.B2b.Organizations.Item.MemberStep {
-    public var oidcProviders: Stytch.Path.B2b.Organizations.Item.MemberStep.OidcProviders { .init(contract: contract, organizationId: organizationId, memberId: memberId) }
+    public var connectedApps: Stytch.Path.B2b.Organizations.Item.MemberStep.ConnectedApps { .init(contract: contract, organizationId: organizationId, memberId: memberId) }
 }
 
-extension Stytch.Path.B2b.Organizations.Item.MemberStep.OidcProviders {
-    public func get(includeRefreshToken: Bool? = nil) async throws(Stytch.Failure) -> Stytch.OrganizationsMembersOIDCProvidersResponse {
-        try await self.contract.b2b.organizations.members.oidcProviders.get(
+extension Stytch.Path.B2b.Organizations.Item.MemberStep.ConnectedApps {
+    public func get(xStytchMemberSession: String? = nil, xStytchMemberSessionJwt: String? = nil) async throws(Stytch.Failure) -> Stytch.OrganizationsMembersGetConnectedAppsResponse {
+        try await self.contract.b2b.organizations.members.connectedApps.get(
             organizationId: self.organizationId,
             memberId: self.memberId,
-            StytchContracts1.B2b.Organizations.Members.OidcProviders.Request.GetQuery(includeRefreshToken: includeRefreshToken)
+            StytchContracts1.B2b.Organizations.Members.ConnectedApps.Request.GetHeaders(xStytchMemberSession: xStytchMemberSession, xStytchMemberSessionJwt: xStytchMemberSessionJwt)
         )
     }
 }

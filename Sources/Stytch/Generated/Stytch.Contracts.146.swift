@@ -1,11 +1,11 @@
 public import Stytch_Types
 
 extension Stytch.Path.Users {
-    public struct PhoneNumbers: Sendable {
+    public struct WebauthnRegistrations: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.Users {
-    public var phoneNumbers: Stytch.Path.Users.PhoneNumbers { .init(contract: contract) }
+    public var webauthnRegistrations: Stytch.Path.Users.WebauthnRegistrations { .init(contract: contract) }
 }

@@ -1,40 +1,18 @@
 import Stytch_Contracts_1
 public import Stytch_Types
 
-extension Stytch.Path.B2b.Idp.Oauth.Authorize {
-    public struct Start: Sendable {
+extension Stytch.Path.B2b {
+    public struct Sessions: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
-extension Stytch.Path.B2b.Idp.Oauth.Authorize {
-    public var start: Stytch.Path.B2b.Idp.Oauth.Authorize.Start { .init(contract: contract) }
+extension Stytch.Path.B2b {
+    public var sessions: Stytch.Path.B2b.Sessions { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.Idp.Oauth.Authorize.Start {
-    public func create(
-        clientId: String,
-        redirectUri: String,
-        responseType: String,
-        scopes: [String],
-        organizationId: String? = nil,
-        memberId: String? = nil,
-        sessionToken: String? = nil,
-        sessionJwt: String? = nil,
-        prompt: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.B2BIDPOAuthAuthorizeStartResponse {
-        try await self.contract.b2b.idp.oauth.authorize.start.create(
-            StytchContracts1.B2b.Idp.Oauth.Authorize.Start.Request.Create(
-                clientId: clientId,
-                redirectUri: redirectUri,
-                responseType: responseType,
-                scopes: scopes,
-                organizationId: organizationId,
-                memberId: memberId,
-                sessionToken: sessionToken,
-                sessionJwt: sessionJwt,
-                prompt: prompt
-            )
-        )
+extension Stytch.Path.B2b.Sessions {
+    public func get(organizationId: String, memberId: String) async throws(Stytch.Failure) -> Stytch.B2BSessionGetResponse {
+        try await self.contract.b2b.sessions.get(StytchContracts1.B2b.Sessions.Request.GetQuery(organizationId: organizationId, memberId: memberId))
     }
 }

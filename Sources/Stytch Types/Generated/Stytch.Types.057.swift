@@ -13,6 +13,7 @@ extension Stytch {
         public var statusCode: Int32
         public var memberSession: Stytch.MemberSession?
 
+        @inline(never)
         public init(
             requestId: String,
             memberId: String,

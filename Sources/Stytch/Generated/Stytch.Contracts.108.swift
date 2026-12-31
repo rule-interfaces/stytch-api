@@ -1,42 +1,38 @@
-public import JSON
 public import Stytch_Contracts_1
-public import Stytch_Types
 
-extension Stytch.Path.B2b.Passwords.Email {
-    public struct Reset: Sendable {
+extension Stytch.Path.B2b.Passwords.Email.Reset {
+    public struct Start: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
-extension Stytch.Path.B2b.Passwords.Email {
-    public var reset: Stytch.Path.B2b.Passwords.Email.Reset { .init(contract: contract) }
+extension Stytch.Path.B2b.Passwords.Email.Reset {
+    public var start: Stytch.Path.B2b.Passwords.Email.Reset.Start { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.Passwords.Email.Reset {
+extension Stytch.Path.B2b.Passwords.Email.Reset.Start {
     public func create(
-        passwordResetToken: String,
-        password: String,
-        sessionToken: String? = nil,
-        sessionDurationMinutes: Int32? = nil,
-        sessionJwt: String? = nil,
-        codeVerifier: String? = nil,
-        sessionCustomClaims: JSON? = nil,
-        locale: StytchContracts1.B2b.Passwords.Email.Reset.Request.Create.Locale? = nil,
-        intermediateSessionToken: String? = nil,
-        telemetryId: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.B2BPasswordsEmailResetResponse {
-        try await self.contract.b2b.passwords.email.reset.create(
-            StytchContracts1.B2b.Passwords.Email.Reset.Request.Create(
-                passwordResetToken: passwordResetToken,
-                password: password,
-                sessionToken: sessionToken,
-                sessionDurationMinutes: sessionDurationMinutes,
-                sessionJwt: sessionJwt,
-                codeVerifier: codeVerifier,
-                sessionCustomClaims: sessionCustomClaims,
+        organizationId: String,
+        emailAddress: String,
+        resetPasswordRedirectUrl: String? = nil,
+        resetPasswordExpirationMinutes: Int32? = nil,
+        codeChallenge: String? = nil,
+        loginRedirectUrl: String? = nil,
+        locale: StytchContracts1.B2b.Passwords.Email.Reset.Start.Request.Create.Locale? = nil,
+        resetPasswordTemplateId: String? = nil,
+        verifyEmailTemplateId: String? = nil
+    ) async throws(Stytch.Failure) -> Stytch.B2BPasswordsEmailResetStartResponse {
+        try await self.contract.b2b.passwords.email.reset.start.create(
+            StytchContracts1.B2b.Passwords.Email.Reset.Start.Request.Create(
+                organizationId: organizationId,
+                emailAddress: emailAddress,
+                resetPasswordRedirectUrl: resetPasswordRedirectUrl,
+                resetPasswordExpirationMinutes: resetPasswordExpirationMinutes,
+                codeChallenge: codeChallenge,
+                loginRedirectUrl: loginRedirectUrl,
                 locale: locale,
-                intermediateSessionToken: intermediateSessionToken,
-                telemetryId: telemetryId
+                resetPasswordTemplateId: resetPasswordTemplateId,
+                verifyEmailTemplateId: verifyEmailTemplateId
             )
         )
     }

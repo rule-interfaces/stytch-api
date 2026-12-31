@@ -130,7 +130,7 @@ extension StytchContracts1.B2b.Organizations.Members {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 
@@ -188,7 +188,7 @@ extension StytchContracts1.B2b.Organizations.Members.Request {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 
@@ -200,7 +200,7 @@ extension StytchContracts1.B2b.Organizations.Members.Request {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.Request {
-    public struct UnlinkRetiredEmailHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UnlinkRetiredEmailHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 
@@ -225,7 +225,7 @@ extension StytchContracts1.B2b.Organizations.Members.Request {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.Request {
-    public struct StartEmailUpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StartEmailUpdateHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 
@@ -262,7 +262,7 @@ extension StytchContracts1.B2b.Organizations.Members.Request {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

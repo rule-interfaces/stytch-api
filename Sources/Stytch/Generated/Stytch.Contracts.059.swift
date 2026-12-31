@@ -3,36 +3,28 @@ import Stytch_Contracts_1
 public import Stytch_Types
 
 extension Stytch.Path.B2b.Sessions {
-    public struct Attest: Sendable {
+    public struct Migrate: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.B2b.Sessions {
-    public var attest: Stytch.Path.B2b.Sessions.Attest { .init(contract: contract) }
+    public var migrate: Stytch.Path.B2b.Sessions.Migrate { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.Sessions.Attest {
+extension Stytch.Path.B2b.Sessions.Migrate {
     public func create(
-        profileId: String,
-        token: String,
-        organizationId: String? = nil,
+        sessionToken: String,
+        organizationId: String,
         sessionDurationMinutes: Int32? = nil,
-        sessionCustomClaims: JSON? = nil,
-        sessionToken: String? = nil,
-        sessionJwt: String? = nil,
-        telemetryId: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.B2BSessionAttestResponse {
-        try await self.contract.b2b.sessions.attest.create(
-            StytchContracts1.B2b.Sessions.Attest.Request.Create(
-                profileId: profileId,
-                token: token,
+        sessionCustomClaims: JSON? = nil
+    ) async throws(Stytch.Failure) -> Stytch.B2BSessionMigrateResponse {
+        try await self.contract.b2b.sessions.migrate.create(
+            StytchContracts1.B2b.Sessions.Migrate.Request.Create(
+                sessionToken: sessionToken,
                 organizationId: organizationId,
                 sessionDurationMinutes: sessionDurationMinutes,
-                sessionCustomClaims: sessionCustomClaims,
-                sessionToken: sessionToken,
-                sessionJwt: sessionJwt,
-                telemetryId: telemetryId
+                sessionCustomClaims: sessionCustomClaims
             )
         )
     }

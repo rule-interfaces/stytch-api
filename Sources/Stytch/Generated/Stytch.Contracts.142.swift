@@ -1,20 +1,41 @@
-import Stytch_Contracts_1
+public import JSON
+import Stytch_Contracts_2
 public import Stytch_Types
 
-extension Stytch.Path.B2b {
-    public struct RecoveryCodesStep: Sendable {
+extension Stytch.Path {
+    public struct Users: Sendable {
         package let contract: StytchContracts.API
-        package let organizationId: String
-        package let memberId: String
     }
 }
 
-extension Stytch.Path.B2b {
-    public func recoveryCodes(_ organizationId: String, _ memberId: String) -> Stytch.Path.B2b.RecoveryCodesStep { .init(contract: contract, organizationId: organizationId, memberId: memberId) }
+extension Stytch.Path {
+    public var users: Stytch.Path.Users { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.RecoveryCodesStep {
-    public func get() async throws(Stytch.Failure) -> Stytch.B2BRecoveryCodesGetResponse {
-        try await self.contract.b2b.recoveryCodes.get(organizationId: self.organizationId, memberId: self.memberId)
+extension Stytch.Path.Users {
+    public func create(
+        email: String? = nil,
+        name: Stytch.Name? = nil,
+        attributes: Stytch.Attributes? = nil,
+        phoneNumber: String? = nil,
+        createUserAsPending: Bool? = nil,
+        trustedMetadata: JSON? = nil,
+        untrustedMetadata: JSON? = nil,
+        externalId: String? = nil,
+        roles: [String]? = nil
+    ) async throws(Stytch.Failure) -> Stytch.UserCreateResponse {
+        try await self.contract.users.create(
+            StytchContracts2.Users.Request.Create(
+                email: email,
+                name: name,
+                attributes: attributes,
+                phoneNumber: phoneNumber,
+                createUserAsPending: createUserAsPending,
+                trustedMetadata: trustedMetadata,
+                untrustedMetadata: untrustedMetadata,
+                externalId: externalId,
+                roles: roles
+            )
+        )
     }
 }

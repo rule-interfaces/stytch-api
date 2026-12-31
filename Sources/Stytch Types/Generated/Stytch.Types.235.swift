@@ -10,6 +10,7 @@ extension Stytch {
         public var primaryRequired: Stytch.PrimaryRequired?
         public var mfaRequired: Stytch.MfaRequired?
 
+        @inline(never)
         public init(
             memberAuthenticated: Bool,
             organization: Stytch.Organization? = nil,

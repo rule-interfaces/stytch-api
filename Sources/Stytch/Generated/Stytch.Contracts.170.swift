@@ -1,16 +1,11 @@
-import Stytch_Contracts_2
 public import Stytch_Types
 
-extension Stytch.Path.Rbac {
-    public struct Policy: Sendable {
+extension Stytch.Path {
+    public struct CryptoWallets: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
-extension Stytch.Path.Rbac {
-    public var policy: Stytch.Path.Rbac.Policy { .init(contract: contract) }
-}
-
-extension Stytch.Path.Rbac.Policy {
-    public func get() async throws(Stytch.Failure) -> Stytch.ConsumerRBACPolicyResponse { try await self.contract.rbac.policy.get() }
+extension Stytch.Path {
+    public var cryptoWallets: Stytch.Path.CryptoWallets { .init(contract: contract) }
 }

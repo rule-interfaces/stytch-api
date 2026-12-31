@@ -13,6 +13,7 @@ extension Stytch {
         public var statusCode: Int32
         public var verdict: Stytch.B2BSessionAuthorizationVerdict?
 
+        @inline(never)
         public init(
             requestId: String,
             memberSession: Stytch.MemberSession,

@@ -1,34 +1,22 @@
-public import JSON
 import Stytch_Contracts_2
 public import Stytch_Types
 
-extension Stytch.Path {
-    public struct User: Sendable {
+extension Stytch.Path.User {
+    public struct ExchangePrimaryFactor: Sendable {
         package let contract: StytchContracts.API
         package let userId: String
     }
 }
 
-extension Stytch.Path {
-    public func user(_ userId: String) -> Stytch.Path.User { .init(contract: contract, userId: userId) }
+extension Stytch.Path.User {
+    public var exchangePrimaryFactor: Stytch.Path.User.ExchangePrimaryFactor { .init(contract: contract, userId: userId) }
 }
 
-extension Stytch.Path.User {
-    public func get() async throws(Stytch.Failure) -> Stytch.UserGetResponse { try await self.contract.users.get(userId: self.userId) }
-
-    public func update(
-        name: Stytch.Name? = nil,
-        attributes: Stytch.Attributes? = nil,
-        trustedMetadata: JSON? = nil,
-        untrustedMetadata: JSON? = nil,
-        externalId: String? = nil,
-        roles: [String]? = nil
-    ) async throws(Stytch.Failure) -> Stytch.UserUpdateResponse {
-        try await self.contract.users.update(
+extension Stytch.Path.User.ExchangePrimaryFactor {
+    public func replace(emailAddress: String? = nil, phoneNumber: String? = nil) async throws(Stytch.Failure) -> Stytch.UserExchangePrimaryFactorResponse {
+        try await self.contract.users.exchangePrimaryFactor.replace(
             userId: self.userId,
-            StytchContracts2.Users.Request.Update(name: name, attributes: attributes, trustedMetadata: trustedMetadata, untrustedMetadata: untrustedMetadata, externalId: externalId, roles: roles)
+            StytchContracts2.Users.ExchangePrimaryFactor.Request.Replace(emailAddress: emailAddress, phoneNumber: phoneNumber)
         )
     }
-
-    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeleteResponse { try await self.contract.users.delete(userId: self.userId) }
 }

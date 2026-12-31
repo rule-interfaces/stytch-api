@@ -18,6 +18,7 @@ extension Stytch {
         public var memberDevice: Stytch.DeviceInfo?
         public var intermediateSessionTokenExpiresAt: String?
 
+        @inline(never)
         public init(
             requestId: String,
             memberId: String,

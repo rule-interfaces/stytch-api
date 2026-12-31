@@ -3,25 +3,25 @@ import Stytch_Contracts_2
 public import Stytch_Types
 
 extension Stytch.Path.Sessions {
-    public struct Migrate: Sendable {
+    public struct ExchangeAccessToken: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.Sessions {
-    public var migrate: Stytch.Path.Sessions.Migrate { .init(contract: contract) }
+    public var exchangeAccessToken: Stytch.Path.Sessions.ExchangeAccessToken { .init(contract: contract) }
 }
 
-extension Stytch.Path.Sessions.Migrate {
+extension Stytch.Path.Sessions.ExchangeAccessToken {
     public func create(
-        sessionToken: String,
+        accessToken: String,
         sessionDurationMinutes: Int32? = nil,
         sessionCustomClaims: JSON? = nil,
         telemetryId: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.SessionMigrateResponse {
-        try await self.contract.sessions.migrate.create(
-            StytchContracts2.Sessions.Migrate.Request.Create(
-                sessionToken: sessionToken,
+    ) async throws(Stytch.Failure) -> Stytch.SessionExchangeAccessTokenResponse {
+        try await self.contract.sessions.exchangeAccessToken.create(
+            StytchContracts2.Sessions.ExchangeAccessToken.Request.Create(
+                accessToken: accessToken,
                 sessionDurationMinutes: sessionDurationMinutes,
                 sessionCustomClaims: sessionCustomClaims,
                 telemetryId: telemetryId

@@ -45,7 +45,7 @@ extension StytchContracts1.B2b.Organizations.Members.ExternalId {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.ExternalId.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

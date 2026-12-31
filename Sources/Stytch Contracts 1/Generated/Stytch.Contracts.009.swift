@@ -46,7 +46,7 @@ extension StytchContracts1.B2b.Scim.Connection.Rotate.Complete {
 }
 
 extension StytchContracts1.B2b.Scim.Connection.Rotate.Complete.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

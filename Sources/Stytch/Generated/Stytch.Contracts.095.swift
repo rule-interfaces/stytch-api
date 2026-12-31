@@ -1,35 +1,44 @@
-public import Stytch_Contracts_1
+public import JSON
+import Stytch_Contracts_1
 public import Stytch_Types
 
 extension Stytch.Path.B2b.Otps.Sms {
-    public struct Send: Sendable {
+    public struct Authenticate: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.B2b.Otps.Sms {
-    public var send: Stytch.Path.B2b.Otps.Sms.Send { .init(contract: contract) }
+    public var authenticate: Stytch.Path.B2b.Otps.Sms.Authenticate { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.Otps.Sms.Send {
+extension Stytch.Path.B2b.Otps.Sms.Authenticate {
     public func create(
         organizationId: String,
         memberId: String,
-        mfaPhoneNumber: String? = nil,
-        locale: StytchContracts1.B2b.Otps.Sms.Send.Request.Create.Locale? = nil,
+        code: String,
         intermediateSessionToken: String? = nil,
         sessionToken: String? = nil,
-        sessionJwt: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.B2BOTPSMSSendResponse {
-        try await self.contract.b2b.otps.sms.send.create(
-            StytchContracts1.B2b.Otps.Sms.Send.Request.Create(
+        sessionJwt: String? = nil,
+        sessionDurationMinutes: Int32? = nil,
+        sessionCustomClaims: JSON? = nil,
+        setMfaEnrollment: String? = nil,
+        setDefaultMfa: Bool? = nil,
+        telemetryId: String? = nil
+    ) async throws(Stytch.Failure) -> Stytch.B2BOTPSMSAuthenticateResponse {
+        try await self.contract.b2b.otps.sms.authenticate.create(
+            StytchContracts1.B2b.Otps.Sms.Authenticate.Request.Create(
                 organizationId: organizationId,
                 memberId: memberId,
-                mfaPhoneNumber: mfaPhoneNumber,
-                locale: locale,
+                code: code,
                 intermediateSessionToken: intermediateSessionToken,
                 sessionToken: sessionToken,
-                sessionJwt: sessionJwt
+                sessionJwt: sessionJwt,
+                sessionDurationMinutes: sessionDurationMinutes,
+                sessionCustomClaims: sessionCustomClaims,
+                setMfaEnrollment: setMfaEnrollment,
+                setDefaultMfa: setDefaultMfa,
+                telemetryId: telemetryId
             )
         )
     }

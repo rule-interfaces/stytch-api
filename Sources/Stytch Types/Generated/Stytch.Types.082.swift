@@ -14,6 +14,7 @@ extension Stytch {
         public var memberSession: Stytch.MemberSession?
         public var memberDevice: Stytch.DeviceInfo?
 
+        @inline(never)
         public init(
             requestId: String,
             memberId: String,

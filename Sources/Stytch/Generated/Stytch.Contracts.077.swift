@@ -1,35 +1,20 @@
-public import JSON
-public import Stytch_Contracts_1
+import Stytch_Contracts_1
 public import Stytch_Types
 
-extension Stytch.Path.B2b.Discovery.IntermediateSessions {
-    public struct Exchange: Sendable {
+extension Stytch.Path.B2b.Discovery {
+    public struct Organizations: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
-extension Stytch.Path.B2b.Discovery.IntermediateSessions {
-    public var exchange: Stytch.Path.B2b.Discovery.IntermediateSessions.Exchange { .init(contract: contract) }
+extension Stytch.Path.B2b.Discovery {
+    public var organizations: Stytch.Path.B2b.Discovery.Organizations { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.Discovery.IntermediateSessions.Exchange {
-    public func create(
-        intermediateSessionToken: String,
-        organizationId: String,
-        sessionDurationMinutes: Int32? = nil,
-        sessionCustomClaims: JSON? = nil,
-        locale: StytchContracts1.B2b.Discovery.IntermediateSessions.Exchange.Request.Create.Locale? = nil,
-        telemetryId: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.DiscoveryIntermediateSessionsExchangeResponse {
-        try await self.contract.b2b.discovery.intermediateSessions.exchange.create(
-            StytchContracts1.B2b.Discovery.IntermediateSessions.Exchange.Request.Create(
-                intermediateSessionToken: intermediateSessionToken,
-                organizationId: organizationId,
-                sessionDurationMinutes: sessionDurationMinutes,
-                sessionCustomClaims: sessionCustomClaims,
-                locale: locale,
-                telemetryId: telemetryId
-            )
+extension Stytch.Path.B2b.Discovery.Organizations {
+    public func list(intermediateSessionToken: String? = nil, sessionToken: String? = nil, sessionJwt: String? = nil) async throws(Stytch.Failure) -> Stytch.DiscoveryListResponse {
+        try await self.contract.b2b.discovery.organizations.list(
+            StytchContracts1.B2b.Discovery.Organizations.Request.List(intermediateSessionToken: intermediateSessionToken, sessionToken: sessionToken, sessionJwt: sessionJwt)
         )
     }
 }

@@ -12,6 +12,7 @@ extension Stytch {
         public var recoveryCodes: [String]
         public var statusCode: Int32
 
+        @inline(never)
         public init(requestId: String, memberId: String, member: Stytch.Member, organization: Stytch.Organization, totpRegistrationId: String, recoveryCodes: [String], statusCode: Int32) {
             self.requestId = requestId
             self.memberId = memberId

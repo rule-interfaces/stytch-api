@@ -67,7 +67,7 @@ extension StytchContracts1.B2b.Organizations.Members.ConnectedApps {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.ConnectedApps.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 
@@ -79,7 +79,7 @@ extension StytchContracts1.B2b.Organizations.Members.ConnectedApps.Request {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.ConnectedApps.Request {
-    public struct RevokeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RevokeHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

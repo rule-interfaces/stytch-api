@@ -1,26 +1,22 @@
 import Stytch_Contracts_1
 public import Stytch_Types
 
-extension Stytch.Path.B2b.Organizations.Item.Members {
-    public struct Password: Sendable {
+extension Stytch.Path.B2b.Organizations.Item {
+    public struct Member: Sendable {
         package let contract: StytchContracts.API
         package let organizationId: String
-        package let memberPasswordId: String
     }
 }
 
-extension Stytch.Path.B2b.Organizations.Item.Members {
-    public func password(_ memberPasswordId: String) -> Stytch.Path.B2b.Organizations.Item.Members.Password {
-        .init(contract: contract, organizationId: organizationId, memberPasswordId: memberPasswordId)
-    }
+extension Stytch.Path.B2b.Organizations.Item {
+    public var member: Stytch.Path.B2b.Organizations.Item.Member { .init(contract: contract, organizationId: organizationId) }
 }
 
-extension Stytch.Path.B2b.Organizations.Item.Members.Password {
-    public func delete(xStytchMemberSession: String? = nil, xStytchMemberSessionJwt: String? = nil) async throws(Stytch.Failure) -> Stytch.OrganizationsMembersDeletePasswordResponse {
-        try await self.contract.b2b.organizations.members.passwords.delete(
+extension Stytch.Path.B2b.Organizations.Item.Member {
+    public func get(memberId: String? = nil, emailAddress: String? = nil) async throws(Stytch.Failure) -> Stytch.OrganizationsMembersGetResponse {
+        try await self.contract.b2b.organizations.member.get(
             organizationId: self.organizationId,
-            memberPasswordId: self.memberPasswordId,
-            StytchContracts1.B2b.Organizations.Members.Passwords.Request.DeleteHeaders(xStytchMemberSession: xStytchMemberSession, xStytchMemberSessionJwt: xStytchMemberSessionJwt)
+            StytchContracts1.B2b.Organizations.Member.Request.GetQuery(memberId: memberId, emailAddress: emailAddress)
         )
     }
 }

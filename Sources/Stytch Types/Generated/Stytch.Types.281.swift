@@ -9,6 +9,7 @@ extension Stytch {
         public var externalId: String?
         public var scimAttributes: Stytch.SCIMAttributes?
 
+        @inline(never)
         public init(connectionId: String, registrationId: String, externalId: String? = nil, scimAttributes: Stytch.SCIMAttributes? = nil) {
             self.connectionId = connectionId
             self.registrationId = registrationId

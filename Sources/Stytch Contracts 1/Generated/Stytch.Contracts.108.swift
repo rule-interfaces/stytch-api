@@ -47,7 +47,7 @@ extension StytchContracts1.B2b.Sso.Saml.Connections.Url {
 }
 
 extension StytchContracts1.B2b.Sso.Saml.Connections.Url.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

@@ -44,7 +44,7 @@ extension StytchContracts1.B2b.Sso.Oidc {
 }
 
 extension StytchContracts1.B2b.Sso.Oidc.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

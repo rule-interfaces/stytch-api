@@ -14,6 +14,7 @@ extension Stytch {
         public var organization: Stytch.Organization
         public var statusCode: Int32
 
+        @inline(never)
         public init(
             requestId: String,
             memberId: String,

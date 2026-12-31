@@ -1,11 +1,11 @@
 public import Stytch_Types
 
 extension Stytch.Path.Users {
-    public struct Passwords: Sendable {
+    public struct Oauth: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.Users {
-    public var passwords: Stytch.Path.Users.Passwords { .init(contract: contract) }
+    public var oauth: Stytch.Path.Users.Oauth { .init(contract: contract) }
 }

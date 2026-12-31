@@ -2,16 +2,16 @@ import Stytch_Contracts_2
 public import Stytch_Types
 
 extension Stytch.Path.User {
-    public struct ExternalId: Sendable {
+    public struct ConnectedApps: Sendable {
         package let contract: StytchContracts.API
         package let userId: String
     }
 }
 
 extension Stytch.Path.User {
-    public var externalId: Stytch.Path.User.ExternalId { .init(contract: contract, userId: userId) }
+    public var connectedApps: Stytch.Path.User.ConnectedApps { .init(contract: contract, userId: userId) }
 }
 
-extension Stytch.Path.User.ExternalId {
-    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeleteExternalIdResponse { try await self.contract.users.externalId.delete(userId: self.userId) }
+extension Stytch.Path.User.ConnectedApps {
+    public func get() async throws(Stytch.Failure) -> Stytch.UserConnectedAppsResponse { try await self.contract.users.connectedApps.get(userId: self.userId) }
 }

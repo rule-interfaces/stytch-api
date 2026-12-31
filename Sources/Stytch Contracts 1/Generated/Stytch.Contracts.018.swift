@@ -46,7 +46,7 @@ extension StytchContracts1.B2b.Organizations.Members.Reactivate {
 }
 
 extension StytchContracts1.B2b.Organizations.Members.Reactivate.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

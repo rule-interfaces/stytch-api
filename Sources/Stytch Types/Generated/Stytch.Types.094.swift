@@ -11,6 +11,7 @@ extension Stytch {
         public var organization: Stytch.Organization
         public var statusCode: Int32
 
+        @inline(never)
         public init(requestId: String, memberId: String, memberCreated: Bool, member: Stytch.Member, organization: Stytch.Organization, statusCode: Int32) {
             self.requestId = requestId
             self.memberId = memberId

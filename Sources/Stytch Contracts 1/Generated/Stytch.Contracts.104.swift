@@ -43,7 +43,7 @@ extension StytchContracts1.B2b.Sso.Connections {
 }
 
 extension StytchContracts1.B2b.Sso.Connections.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

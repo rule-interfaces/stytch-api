@@ -1,41 +1,46 @@
+public import JSON
 public import Stytch_Contracts_1
-public import Stytch_Types
 
 extension Stytch.Path.B2b.MagicLinks.Email {
-    public struct LoginOrSignup: Sendable {
+    public struct Invite: Sendable {
         package let contract: StytchContracts.API
     }
 }
 
 extension Stytch.Path.B2b.MagicLinks.Email {
-    public var loginOrSignup: Stytch.Path.B2b.MagicLinks.Email.LoginOrSignup { .init(contract: contract) }
+    public var invite: Stytch.Path.B2b.MagicLinks.Email.Invite { .init(contract: contract) }
 }
 
-extension Stytch.Path.B2b.MagicLinks.Email.LoginOrSignup {
+extension Stytch.Path.B2b.MagicLinks.Email.Invite {
     public func create(
         organizationId: String,
         emailAddress: String,
-        loginRedirectUrl: String? = nil,
-        signupRedirectUrl: String? = nil,
-        pkceCodeChallenge: String? = nil,
-        loginTemplateId: String? = nil,
-        signupTemplateId: String? = nil,
-        locale: StytchContracts1.B2b.MagicLinks.Email.LoginOrSignup.Request.Create.Locale? = nil,
-        loginExpirationMinutes: Int32? = nil,
-        signupExpirationMinutes: Int32? = nil
-    ) async throws(Stytch.Failure) -> Stytch.B2BMagicLinksEmailLoginOrSignupResponse {
-        try await self.contract.b2b.magicLinks.email.loginOrSignup.create(
-            StytchContracts1.B2b.MagicLinks.Email.LoginOrSignup.Request.Create(
+        inviteRedirectUrl: String? = nil,
+        invitedByMemberId: String? = nil,
+        name: String? = nil,
+        trustedMetadata: JSON? = nil,
+        untrustedMetadata: JSON? = nil,
+        inviteTemplateId: String? = nil,
+        locale: StytchContracts1.B2b.MagicLinks.Email.Invite.Request.Create.Locale? = nil,
+        roles: [String]? = nil,
+        inviteExpirationMinutes: Int32? = nil,
+        xStytchMemberSession: String? = nil,
+        xStytchMemberSessionJwt: String? = nil
+    ) async throws(Stytch.Failure) -> Stytch.B2BMagicLinksEmailInviteResponse {
+        try await self.contract.b2b.magicLinks.email.invite.create(
+            StytchContracts1.B2b.MagicLinks.Email.Invite.Request.CreateHeaders(xStytchMemberSession: xStytchMemberSession, xStytchMemberSessionJwt: xStytchMemberSessionJwt),
+            StytchContracts1.B2b.MagicLinks.Email.Invite.Request.Create(
                 organizationId: organizationId,
                 emailAddress: emailAddress,
-                loginRedirectUrl: loginRedirectUrl,
-                signupRedirectUrl: signupRedirectUrl,
-                pkceCodeChallenge: pkceCodeChallenge,
-                loginTemplateId: loginTemplateId,
-                signupTemplateId: signupTemplateId,
+                inviteRedirectUrl: inviteRedirectUrl,
+                invitedByMemberId: invitedByMemberId,
+                name: name,
+                trustedMetadata: trustedMetadata,
+                untrustedMetadata: untrustedMetadata,
+                inviteTemplateId: inviteTemplateId,
                 locale: locale,
-                loginExpirationMinutes: loginExpirationMinutes,
-                signupExpirationMinutes: signupExpirationMinutes
+                roles: roles,
+                inviteExpirationMinutes: inviteExpirationMinutes
             )
         )
     }

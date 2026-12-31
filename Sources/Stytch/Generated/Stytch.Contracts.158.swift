@@ -2,16 +2,16 @@ import Stytch_Contracts_2
 public import Stytch_Types
 
 extension Stytch.Path.Users {
-    public struct CryptoWallet: Sendable {
+    public struct Password: Sendable {
         package let contract: StytchContracts.API
-        package let cryptoWalletId: String
+        package let passwordId: String
     }
 }
 
 extension Stytch.Path.Users {
-    public func cryptoWallet(_ cryptoWalletId: String) -> Stytch.Path.Users.CryptoWallet { .init(contract: contract, cryptoWalletId: cryptoWalletId) }
+    public func password(_ passwordId: String) -> Stytch.Path.Users.Password { .init(contract: contract, passwordId: passwordId) }
 }
 
-extension Stytch.Path.Users.CryptoWallet {
-    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeleteCryptoWalletResponse { try await self.contract.users.cryptoWallets.delete(cryptoWalletId: self.cryptoWalletId) }
+extension Stytch.Path.Users.Password {
+    public func delete() async throws(Stytch.Failure) -> Stytch.UserDeletePasswordResponse { try await self.contract.users.passwords.delete(passwordId: self.passwordId) }
 }

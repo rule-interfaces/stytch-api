@@ -42,7 +42,7 @@ extension StytchContracts1.B2b.Sso {
 }
 
 extension StytchContracts1.B2b.Sso.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xStytchMemberSession: String?
         public var xStytchMemberSessionJwt: String?
 

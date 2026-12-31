@@ -1,37 +1,17 @@
-public import JSON
 import Stytch_Contracts_2
 public import Stytch_Types
 
 extension Stytch.Path.Sessions {
-    public struct Attest: Sendable {
+    public struct JwksStep: Sendable {
         package let contract: StytchContracts.API
+        package let projectId: String
     }
 }
 
 extension Stytch.Path.Sessions {
-    public var attest: Stytch.Path.Sessions.Attest { .init(contract: contract) }
+    public func jwks(_ projectId: String) -> Stytch.Path.Sessions.JwksStep { .init(contract: contract, projectId: projectId) }
 }
 
-extension Stytch.Path.Sessions.Attest {
-    public func create(
-        profileId: String,
-        token: String,
-        sessionDurationMinutes: Int32? = nil,
-        sessionCustomClaims: JSON? = nil,
-        sessionToken: String? = nil,
-        sessionJwt: String? = nil,
-        telemetryId: String? = nil
-    ) async throws(Stytch.Failure) -> Stytch.SessionAttestResponse {
-        try await self.contract.sessions.attest.create(
-            StytchContracts2.Sessions.Attest.Request.Create(
-                profileId: profileId,
-                token: token,
-                sessionDurationMinutes: sessionDurationMinutes,
-                sessionCustomClaims: sessionCustomClaims,
-                sessionToken: sessionToken,
-                sessionJwt: sessionJwt,
-                telemetryId: telemetryId
-            )
-        )
-    }
+extension Stytch.Path.Sessions.JwksStep {
+    public func get() async throws(Stytch.Failure) -> Stytch.SessionGetJWKSResponse { try await self.contract.sessions.jwks.get(projectId: self.projectId) }
 }
