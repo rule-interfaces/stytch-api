@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/openapi.yml",
   "namespace": "Stytch",
   "root": "/v1",
   "operations": {
