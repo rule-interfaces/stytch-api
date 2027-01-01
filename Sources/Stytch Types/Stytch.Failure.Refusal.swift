@@ -39,13 +39,13 @@ extension Stytch.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Stytch.Failure.Explanation.coder.serialize(Stytch.Failure.Explanation(type: code, message: reason), into: &text)
+            text = try Stytch.Failure.Explanation.coder.serialize(Stytch.Failure.Explanation(type: code, message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
