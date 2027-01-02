@@ -1,0 +1,1 @@
+`Tests/Fixtures/openapi.yml` is Stytch's, under the MIT licence in `Tests/Fixtures/LICENSE`. The AGPL and the commercial licence cover only what this package adds. The package is independent of Stytch.
